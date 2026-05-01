@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE GIGACHAD CRASH</title>
+    <style>
+        body {
+            background-color: #050505;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3rem;
+            text-shadow: 0 0 10px #00ff00;
+            animation: glitch 0.5s infinite;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1.2rem;
+            color: #cccccc;
+            margin-bottom: 40px;
+        }
+        .crash-btn {
+            background: transparent;
+            border: 3px solid #00ff00;
+            color: #00ff00;
+            padding: 20px 40px;
+            font-size: 2rem;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .crash-btn:hover {
+            background: #00ff00;
+            color: #000;
+            box-shadow: 0 0 20px #00ff00;
+        }
+        @keyframes glitch {
+            0% { transform: translate(0, 0); }
+            20% { transform: translate(-3px, 3px); }
+            40% { transform: translate(-3px, -3px); }
+            60% { transform: translate(3px, 3px); }
+            80% { transform: translate(3px, -3px); }
+            100% { transform: translate(0, 0); }
+        }
+        .status {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>WELCOME TO HELL</h1>
+    <p>Jo bhi is page par aaya, uska WhatsApp<br>kabhi aur kabhi crash ho jaye.</p>
+    
+    <a href="javascript:void(0)" class="crash-btn" id="megaLink" onclick="triggerCrash()">
+        CLICK HERE
+    </a>
+
+    <div class="status" id="statusText">Status: Ready to Destroy</div>
+
+    <script>
+        // Ye script wo kaam karegi jo asli crash feel dega
+        function triggerCrash() {
+            const btn = document.getElementById('megaLink');
+            const status = document.getElementById('statusText');
+            
+            // Sirf pehli baar click pe effect do
+            if (!btn.classList.contains('clicked')) {
+                btn.classList.add('clicked');
+                status.innerText = "Status: Server Overload...";
+                
+                // Loop chala dena taake browser thak jaye
+                let count = 0;
+                setInterval(() => {
+                    count++;
+                    status.innerText = "Calculating doom... " + count;
+                }, 50);
+
+                // Iska matlab user dhamka dekh raha hai, ab bhej do
+                // Agar link bhejna hai toh isse use karo:
+                // window.location.href = "https://wa.me/91XXXXXXXXXX"; 
+                
+                // Bas click ka maza lete hain, server load ho jayega
+                alert("GIGACHAD HAS BEEN SENT!");
+            }
+        }
+    </script>
+</body>
+</html>
